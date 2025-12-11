@@ -1,0 +1,60 @@
+<html><head><title>Make Wi-Fi QR Code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  .qrc {
+     margin: 50px 50px 5px 50px;
+     padding: 50px;
+     border: 2px solid black;
+     height: 160px;
+     width: 160px; }
+  .qrh { display: inline-block }
+  .qrt { text-align: center; font-family: sans-serif; }
+   </style>
+
+<script>
+  function MakeQR(divid,ssid,pswd) {
+     const qrcode = new QRCode(divid, {
+       text: 'WIFI:T:WPA;S:'+ssid+';P:'+pswd+';H:false;;',
+       width: 160,
+       height: 160,
+       colorDark : '#000',
+       colorLight : '#fff',
+       correctLevel : QRCode.CorrectLevel.H
+       });
+     }
+  function SetQR() {
+    var ssid = $("#ssid").val();
+    var pswd = $("#pswd").val();
+    for(i=0; i<4; i++) {
+       $("#qrcode"+i).html("");
+       if(""==ssid || ""==pswd) continue;
+       MakeQR('qrcode'+i,ssid,pswd);
+       $("#qrtext"+i).html("<b>Scan to connect to<br>Wi-Fi network "+ssid+"</b>");
+       }
+    }
+  $(document).ready(function() {
+      $(":input").blur(function() {
+        SetQR();
+        });
+     });
+   </script>
+
+</head>
+<body>
+<p><label for="ssid">Enter SSID:     </label><input type="text" length=6 id="ssid">
+<p><label for="pswd">Enter Password: </label><input type="text" length=6 id="pswd">
+ &nbsp; <input type='button' value="Generate" onclick='SetQR()'>
+<p>
+<div class="qrh"><div id="qrcode0" class="qrc"></div><div id="qrtext0" class="qrt"></div></div>
+<div class="qrh"><div id="qrcode1" class="qrc"></div><div id="qrtext1" class="qrt"></div></div>
+<br>
+<div class="qrh"><div id="qrcode2" class="qrc"></div><div id="qrtext2" class="qrt"></div></div>
+<div class="qrh"><div id="qrcode3" class="qrc"></div><div id="qrtext3" class="qrt"></div></div>
+<p style="padding: 20px">
+<div style="font-size: small; font-style: italic">
+Make Wi-Fi QR Code by Jonathan Seder is marked CC0 1.0. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/
+</div>
+</body>
+</html>
